@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<script>/* frame-guard: 다른 사이트 틀 안에서 열리면 원래 주소로 빠져나온다 */
+if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.visibility = 'hidden'; } }</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>닮음 탐구 교실 안내</title>
 <meta name="description" content="이송원 선생님의 중학교 2학년 닮음 탐구 교실 — 실제 화면으로 보는 안내">
@@ -300,5 +303,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => { b.onclick = async () =
 try { new QRCode(document.getElementById('qr'), { text: 'https://triangle-parallel.vercel.app', width: 190, height: 190, colorDark: '#2A2140', colorLight: '#ffffff' }); }
 catch (e) { document.getElementById('qr').textContent = 'triangle-parallel.vercel.app'; }
 </script>
+<script>/* 영상 보호: 내려받기 버튼 숨기기, 영상 위 오른쪽 클릭 막기 */
+document.querySelectorAll('video').forEach((v) => { v.setAttribute('controlsList', 'nodownload'); v.setAttribute('disablePictureInPicture', ''); v.addEventListener('contextmenu', (e) => e.preventDefault()); });</script>
 </body>
 </html>

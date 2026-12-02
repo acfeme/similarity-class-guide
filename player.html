@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<script>/* frame-guard: 다른 사이트 틀 안에서 열리면 원래 주소로 빠져나온다 */
+if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.visibility = 'hidden'; } }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>닮음 탐구 교실 · 시연 영상</title>
 <style>
@@ -130,5 +133,7 @@ video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contai
   v.addEventListener('error', () => { start.querySelector('p').textContent = '영상을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; });
 })();
 </script>
+<script>/* 영상 보호: 내려받기 버튼 숨기기, 영상 위 오른쪽 클릭 막기 */
+document.querySelectorAll('video').forEach((v) => { v.setAttribute('controlsList', 'nodownload'); v.setAttribute('disablePictureInPicture', ''); v.addEventListener('contextmenu', (e) => e.preventDefault()); });</script>
 </body>
 </html>
